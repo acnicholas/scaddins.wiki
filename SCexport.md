@@ -57,7 +57,7 @@ Options that can be accessed via right clicking the main window.
 
 **Open Selected View.** Open all selected views (don't select too many unless you're getting a coffee)  
 **Add Revision.** Add a selected revision to all selected views.  
-**Copy Sheets.** Send all the selcted sheets to [SCopy](https://bitbucket.org/anicholas/scaddins/wiki/SCopy).  
+**Copy Sheets.** Send all the selcted sheets to [SCopy](https://github.org/anderob/scaddins/wiki/SCopy).  
 **Remove Underlays from Views.** remove underlays from all views on all selected sheets. **be careful!**  
 **Rename Selected Sheets.** Renames sheet numbers and/or names using [regular expressions].  (https://en.wikipedia.org/wiki/Regular_expression).  
 **Fix Scale Bars.** If your project has any kind of scalebar parameter, SCexport can attempt to assign the correct scale to it by matching it with each sheets viewports. You will need to define the scalebar parameter(s) in the options dialog.  
