@@ -20,8 +20,8 @@ Included are:
  * [**Destructive Purge**](https://github.com/anderob/scaddins/wiki/DestructivePurge):  
     A destructive "purge" utility. Clean up unused view,images,links etc...
 
- * **Change Case**.  
-    Convert text, view names, sheets and more to Upper / Lower case.
+ * [**Rename**](https://github.com/anderob/scaddins/wiki/Rename):.  
+    Rename parameters.
 
  * **Create Perspective**.  
     Create a quick perspective view.
