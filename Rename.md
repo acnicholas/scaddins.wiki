@@ -1,1 +1,30 @@
-todo.
+# Rename #
+
+Rename selected parameters...
+
+...as long as the internal storage type is a string(test).
+
+supported elements are:
+
+- Rooms
+- Grids
+- Levels
+- Text (Annotations)
+- Views
+- Sheets
+- Walls
+- Doors
+- Model Groups
+
+
+![Main dialog.](./rename.png)
+
+### Usage ###
+
+1. Select the Categort of elements to change.
+2. Choose the parameter to rename
+3. Select the mode
+    - Custom and Increment modes accept Regex Expressions.
+4. Rename
+
+![Main dialog.](./rename_mode.png)
