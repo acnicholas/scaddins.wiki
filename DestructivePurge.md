@@ -1,11 +1,24 @@
 # Destructive Purge #
 
-## Summary ##
-
 Delete the *selected* elements from the current model.
 
-![SCwash main form](destructive_purge_form_02.PNG)
-
-You can also use "Destructive Purge" to view parameters of a selected elements and/or *attempt* to display it in the current Revit session.
+You can also use Destructive Purge to view element parameter and/or display the elememnt in Revit(if possible).
 
 ![SCwash main form](destructive_purge_form_01.PNG)
+
+
+### Deletable Elements
+
+Elements that can currently be deleted are:
+* Views Not On Sheets
+* Views On Sheets
+* Sheets
+* Images
+* CAD Imports
+* CAD Links
+* Revisions
+* Unused view filters
+* Unbound Rooms
+
+
+

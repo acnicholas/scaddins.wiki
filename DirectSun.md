@@ -1,10 +1,10 @@
-# Angle Of Sun #
+# Direct Sun #
 
 ## Summary ##
 
-*Angle of Sun*[SCaos] is a Revit addin that will rotate one, or many isometric views so that each view's camera is at the location of the sun.
+*Direct Sun*[SCaos] is a Revit addin that will rotate one, or many isometric views so that each view's camera is at the location of the sun.
 
-![Main SCoas dialog.](./angle_of_sun.png)
+![Main dialog.](./angle_of_sun.png)
 
 ## Modes ##
 
@@ -36,6 +36,10 @@ Currenty users will need to adjust the view range after creation.
 New views will be named:
 
     SHADOW PLAN - *DATE* - *TIME* 
+
+#### 4. Create Solar Analysis View ####
+
+This will attempt to create a nice coloured analysis view.
 
 ## Multi View Creation Options ##
 
