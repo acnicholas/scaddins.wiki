@@ -29,6 +29,9 @@ Included are:
  * [**Increment Tool**](https://github.com/anderob/scaddins/wiki/SCincrement):  
      Increment family marks, room numbers, levels and grid numbers.
 
+* [**Open Sheets**](https://github.com/anderob/scaddins/wiki/OpenSheets):  
+     *OpenSheets* is a simple dialog to help speed up the opening of Sheets/Views within Revit. Ctrl+F in the project browser didn't do it for me....
+     
  * [**Schedule Clouds**](https://github.com/anderob/scaddins/wiki/RevisionTools): 
 	- Schedule(Excel) all the revision clouds in the current model.
 	- Assign a selected revision to a selection of clouds
