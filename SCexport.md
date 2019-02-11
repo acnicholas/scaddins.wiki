@@ -218,19 +218,13 @@ The following replacement strings can be used in the "Args" node of PostExportHo
 ## Keyboard Shortcuts
 ------------------------ 
 
-* A     Select all
 * C     Clear current filter
-* D     Use _DELIVERABLES  as export folder
-* J      Move selected row down
-* K     Move selected row up
 * L     Select *Latest* revision only
-* N     Select none
-* O    Open Selected Sheet(s)
-* P     Preliminary issue(date revision)
-* Q    Quit
+* O     Open Selected Sheet(s)
+* Q     [Quick] Open of saved view set
 * S     Select current sheet only
-* T     Tip of the day
 * V     Verify selected sheets
+* W     Save[Write]  selected sheets to new view set.
 * X     Start Export
 * 0-9  Filter main view by sheet number
 * ?     Help, show keyboard shortcuts (this dialog)
