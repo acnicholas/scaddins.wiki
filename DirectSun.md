@@ -1,8 +1,8 @@
-# Direct Sun #
+# Solar Analysis #
 
 ## Summary ##
 
-*Direct Sun*[SCaos] is a Revit addin that will rotate one, or many isometric views so that each view's camera is at the location of the sun.
+*Solar Analysis*[SCaos] is a Revit addin that will rotate one, or many isometric views so that each view's camera is at the location of the sun.
 
 ![Main dialog.](./angle_of_sun.png)
 

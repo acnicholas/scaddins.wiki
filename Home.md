@@ -11,10 +11,11 @@ Included are:
     A export utility to export PDF, DWG and DWG with a predefined naming scheme.
     SCexport also includes other goodies like bulk sheet renaming and bulk revision(ing).
 
- * [**Direct Sun**](https://github.com/anderob/scaddins/wiki/DirectSun):  
+ * [**Solar Analysis**](https://github.com/anderob/scaddins/wiki/DirectSun):  
     This will:
 	- Rotate an orthogonal 3d view as if viewed from the Sun.
-	- Create Multiple "Sun-Eye" views or Shadow plans.
+	- Create Multiple "Sun-Eye" views.
+	- Create Multiple Shadow plans.
 	- Create a solar anlysis view.
 
  * [**Copy Sheets**](https://github.com/anderob/scaddins/wiki/CopySheets):  
@@ -28,6 +29,15 @@ Included are:
 
  * [**Increment Tool**](https://github.com/anderob/scaddins/wiki/SCincrement):  
      Increment family marks, room numbers, levels and grid numbers.
+	 
+* [**Model Setup**](https://github.com/anderob/scaddins/wiki/ModelSetup):  
+     Assign/Define:
+     - Project Parameter.
+     - Worksets.
+     - Default colour schemes.	 
+	 
+ * [**Hatch Editor**](https://github.com/anderob/scaddins/wiki/HatchEditor):  
+     Edit/Create fill patterns and save them to the current model or file.
 
 * [**Open Sheets**](https://github.com/anderob/scaddins/wiki/OpenSheets):  
      *OpenSheets* is a simple dialog to help speed up the opening of Sheets/Views within Revit. Ctrl+F in the project browser didn't do it for me....
