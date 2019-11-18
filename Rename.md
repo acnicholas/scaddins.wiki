@@ -21,7 +21,7 @@ supported elements are:
 
 ### Usage ###
 
-1. Select the Categort of elements to change.
+1. Select the Category of elements to change.
 2. Choose the parameter to rename
 3. Select the mode
     - Custom and Increment modes accept Regex Expressions.

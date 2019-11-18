@@ -82,6 +82,6 @@ For example, in the image above **Area** is shown as:
     1199.04181096347(111m2)
 
 You will need to use the internal utils (1199), which in the case is square
-feet, if you want to use *Area* in a filer.
+feet, if you want to use *Area* in a filter.
 
 
