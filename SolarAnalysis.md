@@ -16,7 +16,7 @@ This mode will rotate the current view (if it is a isometric view).
 **NOTE:**  The user needs to set the time, date and location settings before running this.
 
 
-#### 2. Create Multiple Angle of Sun Views (3d) ####
+#### 2. Create Multiple Angle of Sun Views ("Sun Eye Views") ####
 
 This will automagically create 3d views for the selected date and times.
 see [Multi View Creation Options](#markdown-header-multi-view-creation-options)
@@ -39,7 +39,13 @@ New views will be named:
 
 #### 4. Create Solar Analysis View ####
 
-This will attempt to create a nice coloured analysis view.
+This will *attempt* to create a nice coloured analysis view.
+
+To enable this option set the sun settings of the current Revit view to be a "Single Day".
+
+![Solar Analysis.](./solar_analysis.png)
+![Solar Analysis Output.](./solar_analysis_output.png)
+
 
 ## Multi View Creation Options ##
 
