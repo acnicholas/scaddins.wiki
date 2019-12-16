@@ -17,7 +17,7 @@ Included are:
   * Create multiple shadow plans.
   * Create a solar anlysis view.
 
-* [**Copy Sheets**](https://github.com/anderob/scaddins/wiki/CopySheets):  
+* [**Copy Sheets**](https://github.com/anderob/scaddins/wiki/SheetCopier):  
     Copy a sheet and all its views.
 
 * [**Destructive Purge**](https://github.com/anderob/scaddins/wiki/DestructivePurge):  
