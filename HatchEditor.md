@@ -1,7 +1,6 @@
 # Hatch Editor #
 
--------------
-## Summary ##
--------------
+Edit hatches, and get some fast visual feedback.
 
-TODO
+
+![Main dialog.](./hatch_editor.gif)
