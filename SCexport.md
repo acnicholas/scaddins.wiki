@@ -1,22 +1,26 @@
 # SCexport #
 
-## Contents ##
+- [SCexport](#scexport)
+  - [Introduction](#introduction)
+  - [Requirements](#requirements)
+  - [Options](#options)
+    - [Context menu](#context-menu)
+    - [Advanced Options](#advanced-options)
+    - [XML Project Configuration File](#xml-project-configuration-file)
+      - [General File Formal](#general-file-formal)
+      - [FilenameScheme](#filenamescheme)
+      - [PostExportHook](#postexporthook)
+      - [XML Replacement Strings](#xml-replacement-strings)
+      - [Post Export Hooks Examples](#post-export-hooks-examples)
+        - [Tag pdf files](#tag-pdf-files)
+        - [Rename dwg exports only](#rename-dwg-exports-only)
+        - [Watermark pdf exports](#watermark-pdf-exports)
+        - [Convert pdf export to png files](#convert-pdf-export-to-png-files)
+    - [Keyboard Shortcuts](#keyboard-shortcuts)
 
-1. [Introduction](#markdown-header-introduction)  
-2. [Requirements](#markdown-header-requirements)
-3. [Options](#markdown-header-options)  
-  * [Context Menu](#markdown-header-context-menu)  
-  * [Advanced Options Dialog](#markdown-header-advanced-options)
-3. [XML Project Configuration File](#markdown-header-xml-project-configuration-file)  
-  * [FilenameScheme](#markdown-header-filenamescheme)  
-  * [PostExportHook](#markdown-header-postexporthook)  
-  * [XML Replacement Strings](#markdown-header-xml-replacement-strings)  
-  * [Export Hook examples](#markdown-header-post-export-hooks-examples)
-5. [Keyboard Shortcuts](#markdown-header-keyboard-shortcuts)
+____
 
-------------------------
 ## Introduction ##
-------------------------
 
 SCexport is a revit add-in I created to speed up and standardize file exports from whithin a Revit model.
 
@@ -37,36 +41,42 @@ Other useful functions are:
 * Quickly open and move back/forward through sheets.
 * Print.
 
-------------------------
+____
+
 ## Requirements ##
-------------------------
 
 * Adobe Acrobat (optional for pdf export)
 * [Ghostscript](http://www.ghostscript.com/download/gsdnld.html) (optional for alternate pdf export) 
 * Postscript printer driver. I recommend [this](http://h20564.www2.hp.com/hpsc/swd/public/detail?sp4ts.oid=3338907&swItemId=pl_51340_6&swEnvOid=4063) (optional for alternate pdf export)
 
-------------------------
-## Options ##
-------------------------
+____
 
-#### Context menu ####
+## Options ##
+
+### Context menu ###
 
 Options that can be accessed via right clicking the main window.
 
 ![SCexport context menu](scexport_context_menu.png)
 
-**Open Selected View.** Open all selected views (don't select too many unless you're getting a coffee)  
-**Add Revision.** Add a selected revision to all selected views.  
-**Copy Sheets.** Send all the selcted sheets to [SCopy](https://github.com/anderob/scaddins/wiki/SCopy).  
-**Remove Underlays from Views.** remove underlays from all views on all selected sheets. **be careful!**  
-**Rename Selected Sheets.** Renames sheet numbers and/or names using [regular expressions].  (https://en.wikipedia.org/wiki/Regular_expression).  
-**Fix Scale Bars.** If your project has any kind of scalebar parameter, SCexport can attempt to assign the correct scale to it by matching it with each sheets viewports. You will need to define the scalebar parameter(s) in the options dialog.  
-**Create User Views.** Copy all the viewports on the selected sheets, remove their viewports and assign them to a defined view category.  
-**Verifiy Sheets**. Check all sheets to make sure that the page size can be determined.  
+- **No View Filter.** Rmove any existing filters from this view.
+- **Show Latest Revisions Only.** Filter the sheet list to show only the latest revision.
+- **Options.** Open the options dialog.
+- **Open Selected View.** Open all selected views (don't select too many unless - you're getting a coffee)  
+- **Load Saved View Set.** Filter the sheet list by saved view sets.
+- **Save View Set.** Save the current selection to a new set.
+- **Add Revision.** Add a selected revision to all selected views.  
+- **Copy Sheets.** Send all the selcted sheets to [Copy Sheets](https://github.com/acnicholas/scaddins/wiki/CopySheets).  
+- **Remove Underlays from Views.** remove underlays from all views on all - selected sheets. **be careful!**  
+- **Rename Selected Sheets.** Renames sheet numbers and/or names using [Rename](https://github.com/acnicholas/scaddins/wiki/Rename).  
+- **Fix Scale Bars.** If your project has any kind of scalebar parameter, SCexport can attempt to assign the correct scale to it by matching it with each sheets viewports. You will need to define the scalebar parameter(s) in the options dialog.  
+- **North Points On/Off** If you have a Yes/NO[boolean] parameter in your title  block whih is used for north point visibility, use these to toggle it. This parameter can be difined in the options dialog. 
+- **Create User Views.** Copy all the viewports on the selected sheets, remove their viewports and assign them to a defined view category.  
+- **Verifiy Sheets**. Check all sheets to make sure that the page size can be determined.  
 
+____
 
-------------------------
-#### Advanced Options ####
+### Advanced Options ###
 
 ![SCexport advanced options dialog](scexport_advanced_options.png)
 
@@ -74,7 +84,8 @@ Options that can be accessed via right clicking the main window.
 **Text editor**. Notepad is boring for editing xml files, change that here.   
 **Postscript Printer Name.** This is the printer driver used by Ghostscript to create pdf's, make sure this printer is set up to print to file.
 
-------------------------
+____
+
 ### XML Project Configuration File ###
 
 Custom file name schemes can be created per Revit file, using the options menu or manually. 
@@ -82,7 +93,6 @@ This is a XML file, and it needs to be placed in the same folder as your Revit c
 Name the file:  
     *SCexport.xml*
 
-------------------------
 #### General File Formal ####
 
 ``` xml
@@ -92,7 +102,6 @@ Name the file:
   </SCexport>
 ```
 
-------------------------
 #### FilenameScheme ####
 
 ``` xml
@@ -111,7 +120,6 @@ FilenameScheme describes the format of exported files.
 **Hook** Name of hook to run after an export.--
 
 
------------------------- 
 #### PostExportHook ####
 
 ``` xml
@@ -128,7 +136,6 @@ FilenameScheme describes the format of exported files.
 **Args** Arguments to pass to the above command - **see replacement string below**   
 **SupportedFileExtensions** Space separated list of file extensions to run this hook on.  
 
-------------------------
 #### XML Replacement Strings ####
 
 The following replacement strings can be used in the "Args" node of PostExportHook and the "Format" node of FilenameScheme:      
@@ -143,13 +150,12 @@ The following replacement strings can be used in the "Args" node of PostExportHo
 * **$sheetNumber**  
 * **$sheetRevision**  
 * **$sheetRevisionDate**  
-* **$sheetRevisionDescription**  
+* **$sheetRevisionDescription** 
+* **\_\_Custom\_\_**  (place the parameter name between double underscores)
 
------------------------- 
 #### Post Export Hooks Examples ####
-------------------------
 
-*Tag pdf files*
+##### *Tag pdf files* #####
 
 ``` xml
     <!--
@@ -164,7 +170,7 @@ The following replacement strings can be used in the "Args" node of PostExportHo
     </PostExportHook>
 ```
 
-*Rename dwg exports only*
+##### *Rename dwg exports only* #####
 
 ``` xml
    <!--simple hook to rename dwg files with a _DWG suffix-->
@@ -176,7 +182,7 @@ The following replacement strings can be used in the "Args" node of PostExportHo
     
 ```
 
-*Watermark pdf exports*
+##### *Watermark pdf exports* #####
 
 ``` xml
     <!--
@@ -190,7 +196,7 @@ The following replacement strings can be used in the "Args" node of PostExportHo
     </PostExportHook>
 ```
 
-*Convert pdf export to png files*
+##### *Convert pdf export to png files* #####
 
 ``` xml
     <!--
@@ -214,21 +220,16 @@ The following replacement strings can be used in the "Args" node of PostExportHo
     </PostExportHook>
 ```
 
------------------------- 
-## Keyboard Shortcuts
------------------------- 
+____
 
-* C     Clear current filter
-* L     Select *Latest* revision only
-* O     Open Selected Sheet(s)
-* Q     [Quick] Open of saved view set
-* S     Select current sheet only
-* V     Verify selected sheets
-* W     Save[Write]  selected sheets to new view set.
-* X     Start Export
-* 0-9  Filter main view by sheet number
-* ?     Help, show keyboard shortcuts (this dialog)
-* /     Advanced search  
+### Keyboard Shortcuts ###
 
-
- 
+- C     Clear current filter
+- L     Select *Latest* revision only
+- O     Open Selected Sheet(s)
+- Q     [Quick] Open of saved view set
+- S     Select current sheet only
+- V     Verify selected sheets
+- W     Save[Write]  selected sheets to new view set.
+- X     Start Export
+- 0-9  Filter main view by sheet number

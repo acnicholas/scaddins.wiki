@@ -2,7 +2,7 @@
 
 Rename selected parameters...
 
-...as long as the internal storage type is a string(test).
+...as long as the internal storage type is a string.
 
 supported elements are:
 

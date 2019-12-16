@@ -1,8 +1,11 @@
 # Spell Checker  #
 
--------------
+- [Spell Checker](#spell-checker)
+  - [Summary](#summary)
+  - [Config](#config)
+
+
 ## Summary ##
--------------
 
 Find/replace spelling errors in any user modifiable text parameter (Views/Rooms/Areas etc. )
 
@@ -13,11 +16,10 @@ Spell Checker uses the [NHunspell](https://www.nuget.org/packages/NHunspell/) li
 
 ![Main Spell Cheker Dialog.](./spell_checker.png "Spell Checker Dialog")
 
------------------
-## Config ##
------------------
 
-Parameters to ignore can be defined in options.
+## Config ##
+
+Parameters to ignore can be defined in the options dialog.
 
 Add the whole class name, or a portion of it to skip spell checking. 
 

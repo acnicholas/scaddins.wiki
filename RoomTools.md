@@ -1,8 +1,19 @@
 # Room tools #
 
--------------
+- [Room tools](#room-tools)
+  - [Summary](#summary)
+  - [Basic Usage](#basic-usage)
+  - [Advanced Usage](#advanced-usage)
+    - [Mass creation mode](#mass-creation-mode)
+      - [Parameters](#parameters)
+      - [Synchronizing Mass Parameters back to Rooms](#synchronizing-mass-parameters-back-to-rooms)
+    - [Plan Creation Mode](#plan-creation-mode)
+      - [Plan placement location](#plan-placement-location)
+    - [Extended Room info](#extended-room-info)
+
+___
+
 ## Summary ##
--------------
 
 **Room Tools** is a Revit addin that can only do two things:
 
@@ -11,9 +22,9 @@
 
 ![Main Room tools dialog.](./room_tools.png "defaut Room tool GUI")
 
------------------
+____
+
 ## Basic Usage ##
------------------
 
 1. Select the rooms you wish to use. Advanced selections can be made using the filter icon.
 
@@ -21,16 +32,16 @@
 
 3. Go...
 
------------------
+____
+
 ## Advanced Usage ##
------------------
 
 ### Mass creation mode ###
 
 #### Parameters ####
 
 When creating masses, parameters will be copied to each new mass if a parameter of the *exact* same name and type exists.
- 
+
 To copy useful room stuff like *name* and *number* create 2 new **shared** text(string) parameters and add them to masses.
 
 #### Synchronizing Mass Parameters back to Rooms ####
@@ -46,7 +57,6 @@ For this to work you need masses to contain the following *shared* parameter:
 
 **NOTE** Rooms may have been changed since the room mass was created... if you are unsure, delete and create the masses again.
 
-
 ### Plan Creation Mode ###
 
 #### Plan placement location ####
@@ -59,17 +69,16 @@ In some cases, this may not be the preferred placement location.
 You can adjust this by using the X-Y offsets in the *Room Wizard*.
 Note:
 
-* positive values move the view(plan) up(y) and right(x)
-* negative values move the view(plan) down(y) and left(y)
+- positive values move the view(plan) up(y) and right(x)
+- negative values move the view(plan) down(y) and left(y)
 
-![Room Wizard Dialog.](./room_wizard.png "adjust new sheet settings with the
+![Room Wizard Dialog.](./room_tools_sheet_wizard.png "adjust new sheet settings with the
 Room to Sheet Wizard")
-
+*Room Wizard.*
 
 ### Extended Room info ###
 
-Click the lightbulb icon to display all the available parmaeters of the
-currently selected room.
+Click on the *Room Information* slide-out to display all the available parameters of the currently selected room.
 
 This can be useful if you need to refine the selection filter.
 
@@ -83,5 +92,3 @@ For example, in the image above **Area** is shown as:
 
 You will need to use the internal utils (1199), which in the case is square
 feet, if you want to use *Area* in a filter.
-
-
