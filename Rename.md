@@ -29,7 +29,7 @@ supported elements are:
 
 ![Main dialog.](./rename_mode.png)
 
-### Regular Expression ###
+### Regular Expressions ###
 
 For help with replacing text. See this fantastic site:
 [ Regular Expressions Cheat Sheet by DaveChild](https://cheatography.com/davechild/cheat-sheets/regular-expressions/)
