@@ -92,16 +92,16 @@ ____
 Configuration for SCexport can be done via a XML config file (see below), or via setting up some Project Information parameters within Revit.
 Below is a table of Parameters that can be used:
 
-| **Revit Parameter Name**             | **Description**                      |
-|--------------------------------------|--------------------------------------|
-| Primary SCexport Settings Name       | Name of setting 1                    |
-| Primary SCexport Settings Format     | Export format for setting 1          |
-| Primary SCexport PDF Settings Name   | PDF setting 1 (Revit 2022)           |
-| Primary SCexport DWG Settings Name   | DWG setting 1 (Revit 2022)           |
-| Secondary SCexport Settings Name     | Name of setting 2                    |
-| Secondary SCexport Settings Format   | Format of setting 2                  |
-| Secondary SCexport PDF Settings Name | PDF setting 2 (Revit 2022)           |
-| Secondary SCexport DWG Settings Name | DWG setting 2 (Revit 2022)           |
+| **Revit Parameter Name**               | **Description**                      |
+|----------------------------------------|--------------------------------------|
+| `Primary SCexport Settings Name`       | Name of setting 1                    |
+| `Primary SCexport Settings Format`     | Export format for setting 1          |
+| `Primary SCexport PDF Settings Name`   | PDF setting 1 (Revit 2022)           |
+| `Primary SCexport DWG Settings Name`   | DWG setting 1 (Revit 2022)           |
+| `Secondary SCexport Settings Name`     | Name of setting 2                    |
+| `Secondary SCexport Settings Format`   | Format of setting 2                  |
+| `Secondary SCexport PDF Settings Name` | PDF setting 2 (Revit 2022)           |
+| `Secondary SCexport DWG Settings Name` | DWG setting 2 (Revit 2022)           |
 
 
 ### XML Project Configuration File ###
