@@ -4,11 +4,14 @@
 
 SCaddins is a collection of Revit add-ins.
 
+
 Included are:
 
 * [**SCexport**](https://github.com/acnicholas/scaddins/wiki/SCexport):  
     A export utility to export PDF, DWG and DWG with a predefined naming scheme.
     SCexport also includes other goodies like bulk sheet renaming and bulk revision(ing).
+
+![SCexport main form](scexport_main_form.png)
 
 * [**Export Schedules**](https://github.com/acnicholas/scaddins/wiki/ExportSchedules):  
     Export mutilple Revit schedules to delimited text files and (optionally) an Excel file.
@@ -18,10 +21,15 @@ Included are:
   * Rotate an orthogonal 3d view as if viewed from the Sun.
   * Create multiple "sun-eye" views.
   * Create multiple shadow plans.
-  * Create a solar anlysis view.
+
+* Create a solar anlysis view.
+
+![Main dialog.](./angle_of_sun.png)
 
 * [**Copy Sheets**](https://github.com/acnicholas/scaddins/wiki/SheetCopier):  
     Copy a sheet and all its views.
+
+![SCopy main form](scopy_main_form_01.png)
 
 * [**Destructive Purge**](https://github.com/acnicholas/scaddins/wiki/DestructivePurge):  
     A destructive "purge" utility. Clean up unused view,images,links etc...
@@ -41,11 +49,15 @@ Included are:
 * [**Hatch Editor**](https://github.com/acnicholas/scaddins/wiki/HatchEditor):  
      Edit/Create fill patterns and save them to the current model or file.
 
+     ![HatchEditor](hatch_editor.gif)
+
 * [**Line of Sight**](https://github.com/acnicholas/scaddins/wiki/LineOfSight):  
     Create line of site details for stadium seating.
 
 * [**Open Sheets**](https://github.com/acnicholas/scaddins/wiki/OpenSheets):  
      *OpenSheets* is a simple dialog to help speed up the opening of Sheets/Views within Revit. Ctrl+F in the project browser didn't do it for me....
+
+     ![OpenSheets](open_sheets.gif)
 
 * **Place Coordinate**.  
     Place a family at a specified shared or global(internal) coordinate.
