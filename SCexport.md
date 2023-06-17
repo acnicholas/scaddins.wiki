@@ -92,16 +92,18 @@ ____
 Configuration for SCexport can be done via a XML config file (see below), or via setting up some Project Information parameters within Revit.
 Below is a table of Parameters that can be used:
 
-| **Revit Parameter Name**               | **Description**                      |
-|----------------------------------------|--------------------------------------|
-| `Primary SCexport Settings Name`       | Name of setting 1                    |
-| `Primary SCexport Settings Format`     | Export format for setting 1          |
-| `Primary SCexport PDF Settings Name`   | PDF setting 1 (Revit 2022)           |
-| `Primary SCexport DWG Settings Name`   | DWG setting 1 (Revit 2022)           |
-| `Secondary SCexport Settings Name`     | Name of setting 2                    |
-| `Secondary SCexport Settings Format`   | Format of setting 2                  |
-| `Secondary SCexport PDF Settings Name` | PDF setting 2 (Revit 2022)           |
-| `Secondary SCexport DWG Settings Name` | DWG setting 2 (Revit 2022)           |
+| **Revit Parameter Name**                  | **Description**                      | **Revit Version**  |
+|-------------------------------------------|--------------------------------------|--------------------|
+| `Primary SCexport Settings Name`(1)       | Name of setting 1                    |  2018+             |
+| `Primary SCexport Settings Format`        | Export format for setting 1          |  2018+             |
+| `Secondary SCexport Settings Name`(2)     | Name of setting 2                    |  2018+             |
+| `Secondary SCexport Settings Format`      | Format of setting 2                  |  2018+             |
+| `Primary SCexport PDF Settings Name`(1)   | PDF setting 1 (Revit native)         |  2022+             |
+| `Secondary SCexport PDF Settings Name`(2) | PDF setting 2 (Revit native)         |  2022+             |            
+| `Primary Post Export Script`              | Script to run on completion(1)       |  2018+             |
+| `Primary Post Export Script Args`         | Script args (1)                      |  2018+             |
+| `Secondary Post Export Script`            | Script to run on completion(2)       |  2018+             |
+| `Secondary Post Export Script Args`       | Script args (2)                      |  2018+             |
 
 
 ### XML Project Configuration File ###
