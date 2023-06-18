@@ -47,8 +47,9 @@ ____
 ## Requirements ##
 
 * Adobe Acrobat (optional for pdf export)
-* [Ghostscript](http://www.ghostscript.com/download/gsdnld.html) (optional for alternate pdf export) 
-* Postscript printer driver. I recommend [this](http://h20564.www2.hp.com/hpsc/swd/public/detail?sp4ts.oid=3338907&swItemId=pl_51340_6&swEnvOid=4063) (optional for alternate pdf export)
+* PDF24         (optional for pdf export)
+* ~~[Ghostscript](http://www.ghostscript.com/download/gsdnld.html) (optional for alternate pdf export)~~ **This is removed in version 2024+**
+* ~~Postscript printer driver. I recommend [this](http://h20564.www2.hp.com/hpsc/swd/public/detail?sp4ts.oid=3338907&swItemId=pl_51340_6&swEnvOid=4063) (optional for alternate pdf export)~~ **This is removed in version 2024+**
 
 ____
 
@@ -89,21 +90,23 @@ ____
 
 ### Configuration via Project Information Parameters ###
 
-Configuration for SCexport can be done via a XML config file (see below), or via setting up some Project Information parameters within Revit.
+Configuration for SCexport can be done via a XML config file ([see below](#xml-project-configuration-file)), or via setting up some Project Information parameters within Revit.
 Below is a table of Parameters that can be used:
 
-| **Revit Parameter Name**                  | **Description**                      | **Revit Version**  |
-|-------------------------------------------|--------------------------------------|--------------------|
-| `Primary SCexport Settings Name`(1)       | Name of setting 1                    |  2018+             |
-| `Primary SCexport Settings Format`        | Export format for setting 1          |  2018+             |
-| `Secondary SCexport Settings Name`(2)     | Name of setting 2                    |  2018+             |
-| `Secondary SCexport Settings Format`      | Format of setting 2                  |  2018+             |
-| `Primary SCexport PDF Settings Name`(1)   | PDF setting 1 (Revit native)         |  2022+             |
-| `Secondary SCexport PDF Settings Name`(2) | PDF setting 2 (Revit native)         |  2022+             |            
-| `Primary Post Export Script`              | Script to run on completion(1)       |  2018+             |
-| `Primary Post Export Script Args`         | Script args (1)                      |  2018+             |
-| `Secondary Post Export Script`            | Script to run on completion(2)       |  2018+             |
-| `Secondary Post Export Script Args`       | Script args (2)                      |  2018+             |
+| **Revit Parameter Name**                  | **Description**                                                                                            | **Revit Version**  |
+|-------------------------------------------|--------------------------------------                                                                      |--------------------|
+| `Primary SCexport Settings Name`(1)       | Name of setting 1                                                                                          |  2018+             |
+| `Primary SCexport Settings Format`        | Export format for setting 1.<br> See [XML Replacement Strings](#xml-replacement-strings)                   |  2018+             |
+| `Secondary SCexport Settings Name`(2)     | Name of setting 2                                                                                          |  2018+             |
+| `Secondary SCexport Settings Format`      | Export format for setting 2.<br> See [XML Replacement Strings](#xml-replacement-strings)                   |  2018+             |
+| `Primary SCexport PDF Settings Name`(1)   | PDF setting 1 (Revit native)<br> Will attempt to load a Revit PDF Export <br> Setup of the same name       |  2022+             |
+| `Secondary SCexport PDF Settings Name`(2) | PDF setting 2 (Revit native)<br> Will attempt to load a Revit PDF Export <br> Setup of the same name       |  2022+             |            
+| `Primary Post Export Script`              | Script to run on completion(1)..<br> See [PostExportHook](#postexporthook)                                 |  2018+             |
+| `Primary Post Export Script Args`         | Script args (1)                                                                                            |  2018+             |
+| `Primary Post Export Extensions`          | List of extensions to run hook on(1)<br> This is a list of extensions (including the '.').<br> Each item should be separated by a semicolon|  2018+             |
+| `Secondary Post Export Script`            | Script to run on completion(2).<br> See [PostExportHook](#postexporthook)                                  |  2018+             |
+| `Secondary Post Export Script Args`       | Script args (2).                                                                                           |  2018+             |
+| `Secondary Post Export Extensions`        | List of extensions to run hook on(2)<br> This is a list of extensions (including the '.').<br> Each item should be separated by a semicolon|  2018+             |
 
 
 ### XML Project Configuration File ###
