@@ -72,6 +72,7 @@ Options that can be accessed via right clicking the main window.
 
 - **No View Filter.** Rmove any existing filters from this view.
 - **Show Latest Revisions Only.** Filter the sheet list to show only the latest revision.
+- **Filter by...** Smart-ish filter to try and filter by the current item.
 - **Options.** Open the options dialog.
 - **Open Selected View.** Open all selected views (don't select too many unless - you're getting a coffee)  
 - **Load Saved View Set.** Filter the sheet list by saved view sets.
@@ -93,7 +94,7 @@ ____
 
 **Create Project Config File**. This will create a generic project config file for the currently open file. See [XML Project Configuration File](#markdown-header-xml-project-configuration-file).  
 **Text editor**. Notepad is boring for editing xml files, change that here.   
-**Postscript Printer Name.** This is the printer driver used by Ghostscript to create pdf's, make sure this printer is set up to print to file.
+~~**Postscript Printer Name.** This is the printer driver used by Ghostscript to create pdf's, make sure this printer is set up to print to file.~~
 
 ____
 
@@ -157,7 +158,7 @@ FilenameScheme describes the format of exported files.
 ``` xml
     <PostExportHook name="convertToPng">
         <Command>C:\Temp\createPNG.bat</Command>
-        <Args>$exportDir\$fullExportName.$fileExtension</Args>
+        <Args>$exportDir\$fullExportName$fileExtension</Args>
         <SupportedFileExtensions>pdf</SupportedFileExtensions>
     </PostExportHook>
 ```
@@ -165,20 +166,22 @@ FilenameScheme describes the format of exported files.
 **name** The name of the hook, this is the name to use in the Hook node of [FilenameScheme](#markdown-header-filenamescheme)
 
 **Command** Command to run.  
-**Args** Arguments to pass to the above command - **see replacement string below**   
-**SupportedFileExtensions** Space separated list of file extensions to run this hook on.  
+**Args** Arguments to pass to the above command - [**see replacement string below**](#xml-replacement-strings)   
+**SupportedFileExtensions** Extension to enable this hook on (include the ".", i.e. ".pdf").  
+
 
 #### XML Replacement Strings ####
 
 The following replacement strings can be used in the "Args" node of PostExportHook and the "Format" node of FilenameScheme:      
 * **$height**  
 * **$width**  
-* **$fullExportName**  
-* **$fullExportPath**  
+* **$fileExtension**  ( this includes the ".")
+* **$fullExportName** ( export name with extension )
+* **$fullExportPath** ( full export name, including path and extension)
 * **$exportDir**  
 * **$pageSize**  
 * **$projectNumber**  
-* **$sheetDescription**  
+* **$sheetDescription** ( this is the sheet name ) 
 * **$sheetNumber**  
 * **$sheetRevision**  
 * **$sheetRevisionDate**  
