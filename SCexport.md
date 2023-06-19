@@ -47,14 +47,15 @@ ____
 
 ## Requirements ##
 
-* Adobe Acrobat (optional for pdf export)
-* PDF24         (optional for pdf export). See [PDF24 Setup](#pdf24-setup)  
+* Adobe Acrobat (optional for pdf export) **Revit versions less than 2022 only**
+* PDF24         (optional for pdf export). See [PDF24 Setup](#pdf24-setup)  **Revit versions less than 2022 only**
 * ~~[Ghostscript](http://www.ghostscript.com/download/gsdnld.html) (optional for alternate pdf export)~~ **This is removed in version 2024+**
 * ~~Postscript printer driver. I recommend [this](http://h20564.www2.hp.com/hpsc/swd/public/detail?sp4ts.oid=3338907&swItemId=pl_51340_6&swEnvOid=4063) (optional for alternate pdf export)~~ **This is removed in version 2024+**
 
 ### PDF24 Setup ###
 
-If you would like to use PDF24 for pdf creation, there's a lttle bit of setup required.
+PDF24 can be used for **revit versions 2018-2021**.
+If you would like to use PDF24 for pdf creation, there's a lttle bit of setup required:
 1. Download and install PDF24 from [here](https://tools.pdf24.org/en/creator)
 2. Adjust the settings as per the image below:
 
@@ -139,7 +140,8 @@ Name the file:
 
 ``` xml
   <FilenameScheme name="name">
-    <Format>"export name format string, see replacement string below"</Format> 
+    <Format>"export name format string, see replacement string below"</Format> <!-- For Revit versions < 2022 -->
+    <PDFNamingRule>SC-PDF</PDFNamingRule> <!-- For Revit versions >= 2022 -->
     <Hook>"hook name"</Hook>
     <Hook>"another hook"</Hook>
   </FilenameScheme>
@@ -149,7 +151,8 @@ FilenameScheme describes the format of exported files.
 
 **name** Label to display in GUI.  
 
-**Format** File name format.  
+**Format** Is the file name format if you are not using **PDFNamingRule** (adobe or pdf24). Note that **Format** will still work of you are using the Revit internal PDF creator, but only the export name will be set-up. Use **PDFNamingRule** to enable more customiztion.  
+**PDFNamingRule** is the name if the Revit PDF export setup to use (including the filename scheme)
 **Hook** Name of hook to run after an export.--
 
 
