@@ -3,6 +3,7 @@
 - [SCexport](#scexport)
   - [Introduction](#introduction)
   - [Requirements](#requirements)
+    - [PDF24 Setup](#pdf24-setup)
   - [Options](#options)
     - [Context menu](#context-menu)
     - [Advanced Options](#advanced-options)
@@ -31,7 +32,7 @@ Select which sheets you want to print/export and grab a beer while you wait.
 
 SCexport can export the following files
 
-* PDF (using Adobe Acrobat, if insalled)
+* PDF (using Adobe Acrobat,PDF24 or Revit native PDF export)
 * DWG
 * DGN (currently disabled)
 * DWF 
@@ -47,9 +48,17 @@ ____
 ## Requirements ##
 
 * Adobe Acrobat (optional for pdf export)
-* PDF24         (optional for pdf export)
+* PDF24         (optional for pdf export). See [PDF24 Setup](#pdf24-setup)  
 * ~~[Ghostscript](http://www.ghostscript.com/download/gsdnld.html) (optional for alternate pdf export)~~ **This is removed in version 2024+**
 * ~~Postscript printer driver. I recommend [this](http://h20564.www2.hp.com/hpsc/swd/public/detail?sp4ts.oid=3338907&swItemId=pl_51340_6&swEnvOid=4063) (optional for alternate pdf export)~~ **This is removed in version 2024+**
+
+### PDF24 Setup ###
+
+If you would like to use PDF24 for pdf creation, there's a lttle bit of setup required.
+1. Download and install PDF24 from [here](https://tools.pdf24.org/en/creator)
+2. Adjust the settings as per the image below:
+
+![PDF24 setting](scexport_pdf24_settings.png)
 
 ____
 
@@ -188,8 +197,8 @@ The following replacement strings can be used in the "Args" node of PostExportHo
     -->
     <PostExportHook name="tagPdf">
         <Command>C:\exiftool\exiftool.exe</Command>
-        <Args>-Title="$fullExportName - $sheetDescription" -Author="Scott Carver Pty Ltd" -Subject="$projectNumber" $exportDir\$fullExportName.$fileExtension</Args>
-        <SupportedFileExtensions>pdf</SupportedFileExtensions>
+        <Args>-Title="$fullExportName - $sheetDescription" -Author="Scott Carver Pty Ltd" -Subject="$projectNumber" $exportDir\$fullExportName$fileExtension</Args>
+        <SupportedFileExtensions>.pdf</SupportedFileExtensions>
     </PostExportHook>
 ```
 
@@ -199,8 +208,8 @@ The following replacement strings can be used in the "Args" node of PostExportHo
    <!--simple hook to rename dwg files with a _DWG suffix-->
     <PostExportHook name="aconexDWGSuffix">
         <Command>cmd.exe</Command>
-        <Args> /C RENAME "$exportDir\$fullExportName.$fileExtension" "$fullExportName_DWG.$fileExtension"</Args>
-        <SupportedFileExtensions>dwg</SupportedFileExtensions>
+        <Args> /C RENAME "$exportDir\$fullExportName$fileExtension" "$fullExportName_DWG$fileExtension"</Args>
+        <SupportedFileExtensions>.dwg</SupportedFileExtensions>
     </PostExportHook>
     
 ```
@@ -214,8 +223,8 @@ The following replacement strings can be used in the "Args" node of PostExportHo
     -->
     <PostExportHook name="watermark">
         <Command>"C:\Program Files (x86)\PDFtk Server\bin\pdftk.exe"</Command>
-        <Args> "$exportDir\$fullExportName.$fileExtension" background "$exportDir\watermark.pdf" output "$exportDir\$fullExportName-WM.$fileExtension"</Args>
-        <SupportedFileExtensions>pdf</SupportedFileExtensions>
+        <Args> "$exportDir\$fullExportName$fileExtension" background "$exportDir\watermark.pdf" output "$exportDir\$fullExportName-WM$fileExtension"</Args>
+        <SupportedFileExtensions>.pdf</SupportedFileExtensions>
     </PostExportHook>
 ```
 
@@ -238,8 +247,8 @@ The following replacement strings can be used in the "Args" node of PostExportHo
     -->
     <PostExportHook name="convertToPng">
         <Command>C:\Temp\createPNG.bat</Command>
-        <Args>$exportDir\$fullExportName.$fileExtension</Args>
-        <SupportedFileExtensions>pdf</SupportedFileExtensions>
+        <Args>$exportDir\$fullExportName$fileExtension</Args>
+        <SupportedFileExtensions>.pdf</SupportedFileExtensions>
     </PostExportHook>
 ```
 
