@@ -8,6 +8,7 @@
     - [Context menu](#context-menu)
     - [Advanced Options](#advanced-options)
     - [Configuration via Project Information Parameters](#configuration-via-project-information-parameters)
+      - [Example Config](#example-config)
     - [XML Project Configuration File](#xml-project-configuration-file)
       - [General File Formal](#general-file-formal)
       - [FilenameScheme](#filenamescheme)
@@ -119,6 +120,23 @@ Below is a table of Parameters that can be used:
 | `Secondary Post Export Script Args`       | Script args (2).                                                                                           |  2018+             |
 | `Secondary Post Export Extensions`        | List of extensions to run hook on(2)<br> This is a list of extensions (including the '.').<br> Each item should be separated by a semicolon|  2018+             |
 
+### Example Config ###
+
+Below are examples is setting a filename scheme via project parameters.
+NOTE: It is advisable to use this method for projects hosted on BIM360 as using a project config file may not be available for cloud models.
+
+### Revit 2022+ Example Config ####
+
+The example image below shows a filename scheme with the following properties 
+
+ * It will create a SCexport setting called **"AN_TEST"**, which will use a Revit pdf export setting of the same name.
+	- See ([**Exporting to PDF**](https://help.autodesk.com/view/RVT/2024/ENU/?guid=GUID-E9058256-8A36-4FB8-9809-5AA896FC2237)) for information on setting up pdf exports in Revit.
+	- See ([**Setup PDF Naming Rules**](https://help.autodesk.com/view/RVT/2024/ENU/?guid=GUID-DE8C98E7-FF9F-4C00-9719-F57FC45D92E3)) for information on setting up export names in Revit.
+ * There's a hook that will run on *.dwg files only.
+	- This hook will start the windows program **"cmd.exe"** after each dwg export.
+	- **cmd.exe** will run with the parameters **"/C RENAME "$fullExportPath" "$projectNumber-$sheetNumber-DWG[$sheetRevision] - $sheetDescription$fileExtension"**. see ([XML Replacement Strings](#xml-replacement-strings))
+
+![Revit 2022+ Example Config](scexport_r2022_example_config.png)
 
 ### XML Project Configuration File ###
 
@@ -175,21 +193,25 @@ FilenameScheme describes the format of exported files.
 
 #### XML Replacement Strings ####
 
-The following replacement strings can be used in the "Args" node of PostExportHook and the "Format" node of FilenameScheme:      
-* **$height**  
-* **$width**  
-* **$fileExtension**  ( this includes the ".")
-* **$fullExportName** ( export name with extension )
-* **$fullExportPath** ( full export name, including path and extension)
-* **$exportDir**  
-* **$pageSize**  
-* **$projectNumber**  
-* **$sheetDescription** ( this is the sheet name ) 
-* **$sheetNumber**  
-* **$sheetRevision**  
-* **$sheetRevisionDate**  
-* **$sheetRevisionDescription** 
-* **\_\_Custom\_\_**  (place the parameter name between double underscores)
+The following replacement strings can be used in the "Args" node of PostExportHook and the "Format" node of FilenameScheme: 
+
+| **Replacement String**                    | **Description**                                     | **Example**                                            |
+|-------------------------------------------|-----------------------------------------------------|---------------------------------                       |   
+| **$height**                               |                                                     |                                                        |               
+| **$width**                                |                                                     |                                                        | 
+| **$fileExtension**                        | file extension including the "."                    |                                                        | 
+| **$fullExportName**                       | export name without extension )                     |                                                        | 
+| **$fullExportPath**                       |( full export name, including path and extension)    | C:\Temp\20230123-A001-DWG[A] -  Level 1 Floor Plan.dwg |
+| **$exportDir**                            |                                                     | C:\Temp                                                |
+| **$pageSize**                             |                                                     | A0                                                     |
+| **$projectNumber**                        |                                                     | 20230123                                               |
+| **$sheetDescription**                     | ( this is the sheet name )                          | Level 1 Floor Plan                                     |
+| **$sheetNumber**                          |                                                     | A001                                                   |
+| **$sheetRevision**                        |                                                     | A                                                      |
+| **$sheetRevisionDate**                    |                                                     | 30.06.2023                                             |
+| **$sheetRevisionDescription**             |                                                     | For Construction                                       |
+| **\_\_Custom\_\_**                        |(place the parameter name between double underscores)|                                                        |
+
 
 #### Post Export Hooks Examples ####
 
