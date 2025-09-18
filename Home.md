@@ -21,6 +21,9 @@ Included are:
   * Rotate an orthogonal 3d view as if viewed from the Sun.
   * Create multiple "sun-eye" views.
   * Create multiple shadow plans.
+  * Create solar analysis views (Hours of direct sunlight)
+    * With Revit analysis surfaces
+    * As a raster image
 
 * Create a solar anlysis view.
 
